@@ -23,6 +23,10 @@
       <div class="clock"><span id="status" data-i18n="preparing">Getting ready</span><time id="time">00:00.0</time></div>
     </div>
   </header>
+  <aside id="tracker" hidden>
+    <canvas width="320" height="180" data-i18n-label="mapLabel"></canvas>
+    <strong id="pace"></strong>
+  </aside>
   <aside class="race-note" id="race-note">
     <h2><span data-i18n="headlineOne">Big sea breeze.</span><br><span data-i18n="headlineTwo">Little ducks. Full speed.</span></h2>
     <p id="situation" data-i18n="situation">Two laps around the island. Fall down. Get back up.</p>
@@ -40,7 +44,7 @@
   <div id="countdown" hidden aria-live="polite"></div>
   <section class="load-note" id="loading" role="status"><strong data-i18n="loadingTitle">Bringing the ducks ashore…</strong><span id="load-message" data-i18n="loadingEngine">Preparing local physics</span><progress id="load-progress" max="1" value="0"></progress></section>
   <section class="error-note" id="error" hidden role="alert"><h2 data-i18n="errorTitle">The ducks need another moment</h2><p id="error-message"></p><button id="retry" data-i18n="retry">Reload</button></section>
-  <section class="result" id="result" hidden aria-live="polite"><h2 id="result-title" data-i18n="podiumTitle">Island podium</h2><p id="result-caption"></p><ol id="result-list"></ol><p class="result-rule" data-i18n="rankingRule">Finishers rank by time. Unfinished racers rank by course progress.</p></section>
+  <section class="result" id="result" hidden aria-live="polite"><h2 id="result-title" data-i18n="podiumTitle">Island podium</h2><p id="result-caption"></p><p id="personal"></p><ol id="result-list"></ol><p class="result-rule" data-i18n="rankingRule">Finishers rank by time. Unfinished racers rank by course progress.</p></section>
   <footer class="control-dock" data-i18n-label="controls" aria-label="Race controls">
     <div class="drive-hint"><div class="keys"><kbd>A</kbd><div><kbd>W</kbd><kbd>S</kbd></div><kbd>D</kbd></div><span data-i18n="drive">Steer / accelerate / slow</span></div>
     <div class="steering">

@@ -48,6 +48,10 @@ Use the **中文 / EN** button beside the title to switch language at any time. 
 | C | Restore follow camera |
 | Mouse drag / wheel | Orbit / zoom |
 
+Tap Sprint or Shift when the countdown shows 1 to queue a sprint at the start. The normal seven-second cooldown applies. The gold marker follows your duck. On the circuit map, the white outline marks you and the yellow line marks the next gate.
+
+Your fastest completed two-lap race and its 48 gate times are stored in this browser. Manual and autopilot runs share the record. A negative split means you reached that gate faster than in your best run.
+
 Turn **Autopilot** back on in the dock to hand driving back. **Settings → Track assist** controls the player's bounded steering and return-to-line forces; opponents use the route guide. High-speed cornering and recovery can still fail—that wobble is part of the game.
 
 ## Development

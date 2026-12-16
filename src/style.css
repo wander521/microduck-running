@@ -63,3 +63,23 @@ html[lang=en] .small-note{white-space:pre-line}
   .control-dock .skills{order:0}
   .result{top:58px;max-height:calc(100dvh - 130px)}
 }
+
+#tracker{
+  position:absolute;right:30px;top:330px;width:174px;pointer-events:none;
+  color:var(--paper);background:#16384be8;border-radius:14px;box-shadow:var(--shadow);
+  text-align:center;overflow:hidden;
+}
+#tracker canvas{display:block;width:100%}
+#pace{display:block;padding:6px 3px;font-size:12px;background:#ffffff10;font-variant-numeric:tabular-nums}
+#personal{color:var(--coral);font-weight:800}
+@media(max-width:1120px),(any-pointer:coarse),(max-height:540px){
+  #tracker{top:65px;left:10px;width:132px}
+  #pace{font-size:11px;padding:4px}
+  body:not(.is-follow) #tracker canvas{display:none}
+}
+@media(max-width:680px) and (min-height:541px){
+  #tracker{top:102px;width:min(128px,40vw)}
+}
+@media(max-height:540px){
+  #tracker{top:52px;width:112px}
+}

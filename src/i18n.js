@@ -1,5 +1,7 @@
 export const messages = {
   en: {
+    mapLabel:'Circuit. White outline is you, yellow is the next gate.',best:'Best {time}',record:'New best {time}',split:'vs best {delta}s',
+    startTip:'Sprint on 1',launch:'Sprint queued',gateShort:'Gate {gate}',
     left: 'Turn left', right: 'Turn right', forward: 'Accelerate', back: 'Slow down',
     game: 'duck running! Island rally', subtitle: 'Island rally',
     description: 'A physics-driven island race. Sprint, tumble, crash, and get back up.',
@@ -36,6 +38,8 @@ export const messages = {
     zoneStraight: 'Full-throttle straight', zoneS: 'Sea-breeze esses', zoneLighthouse: 'Lighthouse chicane', zoneHairpin: 'Palm hairpin', zoneFinish: 'Finish coast',
   },
   zh: {
+    mapLabel:'赛道图，白圈是你，黄色是下一道门',best:'最佳 {time}',record:'新纪录 {time}',split:'相比最佳 {delta}秒',
+    startTip:'倒数 1 时按冲刺',launch:'冲刺就绪',gateShort:'第 {gate} 道门',
     left: '左转', right: '右转', forward: '加速', back: '减速',
     game: 'duck running! 海岛拉力赛', subtitle: '小鸭环岛赛',
     description: 'duck running! 小鸭海岛拉力赛，快跑、翻滚、碰撞，然后爬起来继续。',

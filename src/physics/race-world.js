@@ -22,7 +22,7 @@ export class RaceWorld {
     this.navigationProps=RALLY_OBSTACLES.map(o=>({...o,body:(o.kind==='barrel'||o.kind==='turnstile')?this.mj.mj_name2id(this.model,this.mj.mjtObj.mjOBJ_BODY.value,'rally_'+o.id):-1}));
     this.time=0;this.stage='countdown';this.countdown=RACE_COURSE.countdown;this.failure=null;
     this.finishGrace=null;this.raceStarted=false;this.task={controlDt:CONTROL_DT};
-    this.boostHeld=false;this.recoverHeld=false;this.rollHeld=false;
+    this.launch=false;this.boostHeld=false;this.recoverHeld=false;this.rollHeld=false;
   }
   get model(){return this.physics.model;}
   get data(){return this.physics.data;}
@@ -31,6 +31,8 @@ export class RaceWorld {
   async step(input={}) {
     if(this.ended)return;
     const starting=this.stage==='countdown';
+    // Buffer one deliberate sprint tap during the final countdown second.
+    if(starting&&this.countdown<=1.00001&&input.boost&&!this.boostHeld)this.launch=true;
     const obstacles=this.navigationProps.filter(o=>(o.kind!=='crate'||!this.physics.rallyProps.crates[Number(o.id.split('-')[1])].broken)&&(o.kind!=='turnstile'||!this.physics.rallyProps.knocked.has(Number(o.id.split('-')[1])))).map(o=>o.body<0?o:{...o,x:this.data.xpos[o.body*3],z:-this.data.xpos[o.body*3+1]});
     for(const [i,racer]of this.racers.entries()) {
       const p=racer.player;
@@ -53,7 +55,7 @@ export class RaceWorld {
         {forward:input.forward<0?.35:input.forward>0?1:guide.forward,turn:Math.max(-1,Math.min(1,Number(input.turn)||0))}:guide;
       if(i===0&&moving&&!input.auto&&input.assist!==false&&Math.abs(command.turn)<.05)command.turn=guide.turn;
       if(moving&&!p.recovery&&!racer.judge.fallen){
-        const request=i===0?input.boost&&!this.boostHeld:Math.abs(guide.turn)<.2&&racer.judge.elapsed>4+i*2;
+        const request=i===0?(this.launch||input.boost&&!this.boostHeld):Math.abs(guide.turn)<.2&&racer.judge.elapsed>4+i*2;
         if(request&&racer.cooldown===0){racer.boost=.85;racer.cooldown=7;}
       }else racer.boost=0;
       if(i===0&&moving&&input.recover&&!this.recoverHeld){
@@ -69,6 +71,7 @@ export class RaceWorld {
       racer.speedCommand+=Math.max(-CONTROL_DT*1.5,Math.min(CONTROL_DT*1.5,desired-racer.speedCommand));
       Object.assign(p,command,{raceCommand:[racer.speedCommand,0,command.turn*2]});
     }
+    if(!starting)this.launch=false;
     this.boostHeld=!!input.boost;this.recoverHeld=!!input.recover;this.rollHeld=!!input.roll;
     await this.physics.step();this.time=this.physics.elapsed;
     if(starting){
@@ -100,6 +103,7 @@ export class RaceWorld {
     });
     const own=this.racers[0].judge;
     return {stage:this.stage,countdown:this.countdown,time:own.elapsed,limit:RACE_COURSE.timeLimit,
+      launch:this.launch,splits:own.events.map(event=>event.time),
       laps:own.laps,targetLaps:RACE_COURSE.laps,passed:own.passed,nextGate:own.nextGate,gates:RACE_GATES.length,
       standings:leader.map((r,i)=>({id:r.player.id,name:r.player.name,rank:i+1,finish:r.judge.finish,passed:r.judge.passed,status:r.judge.status})),
       waiting:this.finishGrace!==null&&!this.ended,finishGrace:this.finishGrace===null?null:Math.max(0,this.finishGrace-this.time),
