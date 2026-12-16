@@ -10,3 +10,56 @@
 .language-switch{pointer-events:auto;flex-shrink:0;background:var(--paper);padding:0 12px;min-height:36px;font-size:12px;box-shadow:var(--shadow)}
 html[lang=en] .identity{gap:14px}html[lang=en] .island-name{padding-left:14px}html[lang=en] .race-instruments{gap:18px}html[lang=en] .control-dock{gap:16px}html[lang=en] .skills{padding-left:14px}html[lang=en] .race-options{padding-left:14px;gap:8px}html[lang=en] .drive-hint>span{max-width:60px}
 html[lang=en] .small-note{white-space:pre-line}
+
+.steering{display:none}
+[data-drive]{touch-action:none;user-select:none;-webkit-user-select:none}
+@media(max-width:1120px),(any-pointer:coarse),(max-height:540px){
+  .topbar{inset:10px 10px auto;gap:6px;flex-wrap:wrap}
+  html .identity{gap:8px}
+  h1{font-size:18px}
+  .drive-hint,.island-name,.skills kbd,.race-note,.standings h2{display:none}
+  html .race-instruments{padding:7px 10px;gap:10px;justify-content:space-between}
+  .instrument,.clock{gap:4px;flex-wrap:wrap}
+  .instrument strong,.clock time{font-size:16px;min-width:0}
+  .clock{padding-left:8px}
+  .instrument>span,.clock>span{font-size:10px}
+  .standings{top:65px;right:10px;width:162px;padding:4px 10px}
+  .standings li{padding:5px 0;font-size:11px;gap:4px}
+  .standings li:first-child{border:0}
+  html .control-dock{bottom:max(8px,env(safe-area-inset-bottom));width:min(790px,calc(100vw - 16px));max-width:none;flex-wrap:wrap;justify-content:space-between;gap:4px;padding:6px}
+  html .race-options,html .skills,.playback{padding:0;gap:2px;border:0}
+  .steering{display:flex;gap:2px}
+  .steering button{width:44px;background:#e2ece9;font-size:20px}
+  .steering .is-held{background:var(--ink);color:white}
+  .skills button,.control-dock .quiet,#options>summary{font-size:12px;padding:0 6px;min-width:44px}
+  #options>summary{line-height:44px;text-align:center}
+  .primary{min-width:84px;min-height:44px;padding:0 10px}
+  .settings{bottom:calc(100% + 6px);right:0;max-height:calc(100dvh - 185px)}
+  .load-note,.error-note{left:50%;bottom:50%;transform:translate(-50%,50%);z-index:2}
+  .is-podium .steering{display:none}
+  .is-podium .control-dock{width:max-content}
+  .result{left:10px;top:64px;max-height:calc(100dvh - 140px);overflow:auto;padding:12px}
+}
+@media(max-width:680px){
+  .identity,.race-instruments,.skills,.race-options,.playback{width:100%;justify-content:space-between}
+  .standings{top:102px}
+  .control-dock .skills{order:-1}
+  .skills button,.primary{flex:1;justify-content:center}
+  .steering{position:absolute;bottom:calc(100% + 10px);left:0;width:100%;justify-content:space-between;pointer-events:none}
+  .steering button{pointer-events:auto;width:48px;min-height:48px;box-shadow:var(--shadow)}
+  .steering button:nth-child(2){order:4}
+  .steering button:last-child{margin-right:auto}
+  .steering button:nth-child(3){order:3}
+  .settings{max-height:calc(100dvh - 182px)}
+  .control-dock:has(#options[open]) .steering{visibility:hidden}
+  .result{top:105px;max-height:calc(100dvh - 185px)}
+}
+@media(max-height:540px){
+  .standings,.identity h1{display:none}
+  .identity,.race-instruments{width:auto}
+  .control-dock .skills,.race-options,.playback{width:auto}
+  .control-dock .steering{position:static;width:auto;gap:1px}
+  .steering button{width:42px;min-height:44px}
+  .control-dock .skills{order:0}
+  .result{top:58px;max-height:calc(100dvh - 130px)}
+}

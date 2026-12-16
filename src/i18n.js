@@ -1,5 +1,6 @@
 export const messages = {
   en: {
+    left: 'Turn left', right: 'Turn right', forward: 'Accelerate', back: 'Slow down',
     game: 'duck running! Island rally', subtitle: 'Island rally',
     description: 'A physics-driven island race. Sprint, tumble, crash, and get back up.',
     canvas: 'Island circuit. Drag to orbit, scroll to zoom. WASD to drive, Space to start or pause, R to restart.',
@@ -35,6 +36,7 @@ export const messages = {
     zoneStraight: 'Full-throttle straight', zoneS: 'Sea-breeze esses', zoneLighthouse: 'Lighthouse chicane', zoneHairpin: 'Palm hairpin', zoneFinish: 'Finish coast',
   },
   zh: {
+    left: '左转', right: '右转', forward: '加速', back: '减速',
     game: 'duck running! 海岛拉力赛', subtitle: '小鸭环岛赛',
     description: 'duck running! 小鸭海岛拉力赛，快跑、翻滚、碰撞，然后爬起来继续。',
     canvas: '海岛赛道。拖动环顾，滚轮缩放。WASD 驾驶，空格开始或暂停，R 重新比赛。',
